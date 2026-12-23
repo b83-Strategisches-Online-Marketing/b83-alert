@@ -27,6 +27,7 @@ final class Settings {
 	public const LEVELS          = array( 'info', 'warning', 'alarm' );
 	public const POPUP_WHERE     = array( 'front', 'all', 'pages', 'shortcode' );
 	public const POPUP_FREQUENCY = array( 'session', 'once', 'always' );
+	public const POPUP_BUTTON    = array( 'warnings', 'always' );
 	public const SHADOWS         = array( 'none', 'soft', 'strong' );
 	public const TICKER_WHERE    = array( 'shortcode', 'top', 'bottom' );
 	public const DASHBOARD       = array( 'wide', 'widget' );
@@ -82,6 +83,7 @@ final class Settings {
 			'popup_pages'         => array(),
 			'popup_frequency'     => 'session',
 			'popup_delay'         => 1,
+			'popup_button'        => 'warnings',
 			'popup_button_label'  => '',
 
 			// Pop-up: Design.
@@ -155,6 +157,16 @@ final class Settings {
 		return (string) self::get()[ $key ];
 	}
 
+	/**
+	 * Zeigt das Pop-up unten einen Schließen-Button? Bei „warnings“ nur bei
+	 * Warnung und Alarm: Eine Information muss niemand bestätigen.
+	 *
+	 * @param array<string,mixed> $s Einstellungen.
+	 */
+	public static function has_popup_button( array $s ): bool {
+		return 'always' === $s['popup_button'] || 'info' !== $s['popup_level'];
+	}
+
 	/** Bezeichnungen der Stufen. @return array<string,string> */
 	public static function level_labels(): array {
 		return array(
@@ -209,6 +221,7 @@ final class Settings {
 		$clean['ticker_level']    = self::pick( $input['ticker_level'] ?? null, self::LEVELS, $d['ticker_level'] );
 		$clean['popup_where']     = self::pick( $input['popup_where'] ?? null, self::POPUP_WHERE, $d['popup_where'] );
 		$clean['popup_frequency'] = self::pick( $input['popup_frequency'] ?? null, self::POPUP_FREQUENCY, $d['popup_frequency'] );
+		$clean['popup_button']    = self::pick( $input['popup_button'] ?? null, self::POPUP_BUTTON, $d['popup_button'] );
 		$clean['popup_shadow']    = self::pick( $input['popup_shadow'] ?? null, self::SHADOWS, $d['popup_shadow'] );
 		$clean['ticker_where']    = self::pick( $input['ticker_where'] ?? null, self::TICKER_WHERE, $d['ticker_where'] );
 		$clean['dashboard_layout'] = self::pick( $input['dashboard_layout'] ?? null, self::DASHBOARD, $d['dashboard_layout'] );

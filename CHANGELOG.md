@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 – 2026-12-23
+
+### Neu
+- Einstellung „Schließen-Button unten“: nur bei Warnung und Alarm (Standard) oder immer
+
+### Geändert
+- Pop-ups der Art „Information“ zeigen unten keinen Button „Verstanden“ mehr, geschlossen wird über das X. Wer den Button dort weiter braucht, stellt in den Einstellungen auf „Immer“.
+
 ## 1.4.1 – 2026-11-06
 
 ### Behoben

@@ -258,6 +258,16 @@ final class SettingsPage {
 		);
 
 		$this->number_row( 'popup_delay', __( 'Verzögerung', 'b83-alert' ), (int) $s['popup_delay'], 0, 60, __( 'Sekunden', 'b83-alert' ) );
+		$this->radio_row(
+			'popup_button',
+			__( 'Schließen-Button unten', 'b83-alert' ),
+			array(
+				'warnings' => __( 'Nur bei Warnung und Alarm', 'b83-alert' ),
+				'always'   => __( 'Immer, auch bei Information', 'b83-alert' ),
+			),
+			(string) $s['popup_button'],
+			__( 'Ohne Button schließen Besucher das Pop-up über das X oben rechts.', 'b83-alert' )
+		);
 		$this->text_row( 'popup_button_label', __( 'Beschriftung Schließen-Button', 'b83-alert' ), (string) $s['popup_button_label'], __( 'Verstanden', 'b83-alert' ) );
 		echo '</tbody></table>';
 

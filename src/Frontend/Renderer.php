@@ -40,6 +40,8 @@ final class Renderer {
 		$labels  = Settings::level_labels();
 		$button  = '' !== (string) $s['popup_button_label'] ? (string) $s['popup_button_label'] : __( 'Verstanden', 'b83-alert' );
 
+		$has_button = Settings::has_popup_button( $s );
+
 		$style = self::vars(
 			array(
 				'--b83a-accent'  => Settings::level_color( $level ),
@@ -54,7 +56,7 @@ final class Renderer {
 
 		$attrs = array(
 			'id'             => $preview ? 'b83-alert-popup-preview' : 'b83-alert-popup',
-			'class'          => 'b83-alert-popup b83-alert--' . $level . ( $preview ? ' is-preview is-open' : '' ),
+			'class'          => 'b83-alert-popup b83-alert--' . $level . ( $has_button ? '' : ' has-no-button' ) . ( $preview ? ' is-preview is-open' : '' ),
 			'style'          => $style,
 			'data-start'     => (string) (int) $s['popup_start'],
 			'data-end'       => (string) (int) $s['popup_end'],
@@ -72,7 +74,10 @@ final class Renderer {
 		$html .= '<div class="b83-alert-popup__bar">' . self::icon( $level ) . '<span id="' . esc_attr( $attrs['id'] ) . '-label">' . esc_html( $labels[ $level ] ?? '' ) . '</span>';
 		$html .= '<button type="button" class="b83-alert-popup__x" data-b83-alert-close aria-label="' . esc_attr__( 'Schließen', 'b83-alert' ) . '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>';
 		$html .= '<div class="b83-alert-popup__content">' . self::content( (string) $s['popup_content'] ) . '</div>';
-		$html .= '<div class="b83-alert-popup__actions"><button type="button" class="b83-alert-popup__btn" data-b83-alert-close>' . esc_html( $button ) . '</button></div>';
+		// In der Vorschau immer ausgeben, das Skript blendet den Button passend zur Auswahl ein und aus.
+		if ( $has_button || $preview ) {
+			$html .= '<div class="b83-alert-popup__actions"><button type="button" class="b83-alert-popup__btn" data-b83-alert-close>' . esc_html( $button ) . '</button></div>';
+		}
 		$html .= '</div></div>';
 
 		/**

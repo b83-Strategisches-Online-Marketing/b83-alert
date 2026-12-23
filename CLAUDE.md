@@ -124,6 +124,9 @@ Kontakt in Doku und Support-Texten: office@b83.at
 - Shortcodes `[b83_alert_popup]`, `[b83_alert_ticker]`, `[b83_alert_box]` bleiben stabil.
 - Seiten-Cache wird nach dem Speichern sowie zu Beginn und Ende einer Mitteilung geleert (`src/Integrations/CachePurge.php`). Das Zeitfenster prüft zusätzlich der Browser.
 
+### Pop-up
+- Der Button unten („Verstanden“) erscheint standardmäßig nur bei Warnung und Alarm (`popup_button`). Grund: Eine Information wie Weihnachtswünsche muss niemand bestätigen. Das X bleibt immer.
+
 ### Rollen und Menü
 - Redakteure (`edit_pages`) bearbeiten nur den Inhalt: Pop-up-Text, Ticker-Zeile, Art, aktiv, von/bis. Ort, Häufigkeit und Design sind nur für Administratoren.
 - Nur ein Menüpunkt „Alert“ mit den Reitern „Mitteilung“ (ab Redakteur) und „Einstellungen“ (nur Administratoren). Grund: Ein zweiter Menüpunkt hatte kein Icon wie die anderen b83-Plugins. Alte Links auf „Alert-Einstellungen“ werden weitergeleitet.

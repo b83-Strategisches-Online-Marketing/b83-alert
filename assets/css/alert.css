@@ -209,6 +209,15 @@
 	padding: 12px 24px 22px;
 }
 
+/* Ohne Button unten (Information): Abstand übernimmt der Inhalt */
+.b83-alert-popup.has-no-button .b83-alert-popup__content {
+	padding-bottom: 24px;
+}
+
+.b83-alert-popup.has-no-button .b83-alert-popup__actions {
+	display: none;
+}
+
 /* Buttons gegen Theme-Stile absichern */
 .b83-alert-popup.b83-alert-popup button.b83-alert-popup__x,
 .b83-alert-popup.b83-alert-popup button.b83-alert-popup__btn {

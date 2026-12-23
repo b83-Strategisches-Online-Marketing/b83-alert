@@ -21,8 +21,9 @@ Redakteure sehen nur den Reiter „Mitteilung“. Unter Einstellungen → „Mit
 
 - **Erscheint auf:** Startseite · allen Seiten · ausgewählten Seiten (Häkchenliste mit Filter) · nur per Shortcode
 - **Häufigkeit:** einmal pro Besuch · nur einmal (bis zu einer neuen Mitteilung) · bei jedem Seitenaufruf
+- **Schließen-Button unten:** nur bei Warnung und Alarm (Standard) · immer. Das X oben rechts ist immer da, die Beschriftung des Buttons ist einstellbar (Standard „Verstanden“)
 - **Design:** Hintergrund, Textfarbe, Schatten (kein / dezent / kräftig), Ecken, Breite, Abdunklung – mit Live-Vorschau
-- Responsiv: am Smartphone als Fenster von unten mit großem Button
+- Responsiv: am Smartphone als Fenster von unten, Button über die volle Breite
 - Barrierearm: `role="alertdialog"`, Fokus bleibt im Fenster, Escape schließt, Hintergrund scrollt nicht
 
 ## Laufschrift
@@ -79,7 +80,7 @@ Funktioniert in Elementor über das Shortcode-Widget.
 
 ## CSS-Klassen
 
-`.b83-alert-popup`, `.b83-alert-ticker` (`.is-top`, `.is-bottom`, `.is-inline`), `.b83-alert-box`, je Art `.b83-alert--info|warning|alarm`. Body-Klasse bei Leiste: `b83-alert-has-ticker-top|bottom`.
+`.b83-alert-popup`, `.b83-alert-ticker` (`.is-top`, `.is-bottom`, `.is-inline`), `.b83-alert-box`, je Art `.b83-alert--info|warning|alarm`, Pop-up ohne Button `.has-no-button`. Body-Klasse bei Leiste: `b83-alert-has-ticker-top|bottom`.
 
 ## Daten
 

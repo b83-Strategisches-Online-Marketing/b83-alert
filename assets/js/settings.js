@@ -56,6 +56,7 @@
 			popup.style.setProperty( '--b83a-width', ( parseInt( val( 'popup_width' ), 10 ) || 560 ) + 'px' );
 			popup.style.setProperty( '--b83a-overlay', ( ( parseInt( val( 'popup_overlay' ), 10 ) || 0 ) / 100 ).toFixed( 2 ) );
 			popup.style.setProperty( '--b83a-shadow', SHADOWS[ val( 'popup_shadow' ) ] || SHADOWS.soft );
+			popup.classList.toggle( 'has-no-button', 'always' !== val( 'popup_button' ) && 'info' === levelOf( popup ) );
 			var label = val( 'popup_button_label' );
 			$( popup ).find( '.b83-alert-popup__btn' ).text( label || $( '#b83-alert-popup-button-label' ).attr( 'placeholder' ) );
 		}
